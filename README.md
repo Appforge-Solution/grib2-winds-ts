@@ -1,6 +1,14 @@
 # @appforge-solution/grib2-winds-ts
 
+[![CI](https://github.com/Appforge-Solution/grib2-winds-ts/actions/workflows/ci.yml/badge.svg)](https://github.com/Appforge-Solution/grib2-winds-ts/actions/workflows/ci.yml)
+[![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6)](tsconfig.json)
+[![Node 22+ | Bun | Workers](https://img.shields.io/badge/runtime-Node%2022%2B%20%7C%20Bun%20%7C%20Workers-287a50)](package.json)
+[![Zero runtime dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen)](package.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Decode regular latitude/longitude GRIB2 fields, request selected NOAA GFS byte ranges and sample the wind at a point. The ESM library uses typed arrays and Web APIs with zero runtime dependencies. It targets Node 22+, Bun, browsers and Cloudflare Workers. Only the CLI reads files through Node.
+
+> **Not for operational flight use.** This software has no operational flight certification. Decoded winds, temperatures and contrail estimates are model data for planning, analysis and simulation only. Use official aviation weather briefings and approved flight-planning systems for operational decisions.
 
 ## Quickstart
 
@@ -120,6 +128,17 @@ npx @appforge-solution/grib2-winds-ts triangle --course 270 --tas 120 --wind-dir
 ```
 
 Run these commands after local installation. Inspection and sampling automatically pass `{ unsupported: 'skip' }` so real full GFS files containing unsupported templates (such as template 4.8 precipitation accumulations) decode cleanly. Inspection prints tab-separated rows. Sampling prints JSON lines and adds a wind record for matching U/V fields. Missing samples appear as JSON `null`. The inventory command prints one HTTP range per line. The triangle command prints JSON. Failures exit with status 1.
+
+## Companion packages
+
+Other open-source aviation packages from AppForge:
+
+- [osm-runway-kit](https://github.com/Appforge-Solution/osm-runway-kit): runway centerlines, pavement outlines and displaced thresholds from OpenStreetMap, gap-filled from OurAirports or openAIP.
+- [notam-kit](https://github.com/Appforge-Solution/notam-kit): zero-dependency NOTAM parser for ICAO and US Domestic formats, Q-codes, `D)` schedules, replacement chains, AIXM 5.1 and GeoJSON.
+- [aviation-weather-kit](https://github.com/Appforge-Solution/aviation-weather-kit): offline METAR/TAF decoding, runway wind components, density altitude and civil twilight, with provider failover.
+- [czib-route-guard](https://github.com/Appforge-Solution/czib-route-guard): screens a route against EASA Conflict Zone Information Bulletins and custom advisories.
+
+Need this built into a production system? See AppForge's [aviation software development](https://appforge.hu/en/aviation-software-development/).
 
 ## Development and agent integration
 

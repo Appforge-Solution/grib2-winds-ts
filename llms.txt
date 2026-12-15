@@ -2,9 +2,9 @@
 
 > ESM TypeScript toolkit for regular latitude/longitude GRIB2 fields, GFS inventory ranges and wind calculations. Zero runtime dependencies. Maintained by [AppForge Solution Kft.](https://appforge.hu).
 
-- [README](README.md) covers installation, limits, units, examples and supported templates.
-- [Agent skill](skills/grib2-winds-ts/SKILL.md) describes the extraction workflow.
-- [Security](SECURITY.md) covers input budgets and private reporting.
+- [README](https://github.com/Appforge-Solution/grib2-winds-ts/blob/main/README.md) covers installation, limits, units, examples and supported templates.
+- [Agent skill](https://github.com/Appforge-Solution/grib2-winds-ts/blob/main/skills/grib2-winds-ts/SKILL.md) describes the extraction workflow.
+- [Security](https://github.com/Appforge-Solution/grib2-winds-ts/blob/main/SECURITY.md) covers input budgets and private reporting.
 
 Install with `npm install @appforge-solution/grib2-winds-ts`. Install the skill with `npx skills add Appforge-Solution/grib2-winds-ts`.
 

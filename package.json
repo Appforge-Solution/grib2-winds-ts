@@ -3,10 +3,18 @@
   "version": "0.1.0",
   "description": "Portable GRIB2 decoder, GFS byte-range planner and winds aloft calculations",
   "license": "MIT",
-  "author": "AppForge Solution Kft. (https://appforge.hu)",
-  "repository": "github:Appforge-Solution/grib2-winds-ts",
+  "author": {
+    "name": "AppForge Solution Kft.",
+    "url": "https://appforge.hu"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Appforge-Solution/grib2-winds-ts.git"
+  },
   "homepage": "https://github.com/Appforge-Solution/grib2-winds-ts#readme",
-  "bugs": "https://github.com/Appforge-Solution/grib2-winds-ts/issues",
+  "bugs": {
+    "url": "https://github.com/Appforge-Solution/grib2-winds-ts/issues"
+  },
   "keywords": [
     "grib2",
     "noaa",
@@ -40,7 +48,7 @@
     }
   },
   "bin": {
-    "grib2-winds-ts": "./dist/cli.js"
+    "grib2-winds-ts": "dist/cli.js"
   },
   "sideEffects": false,
   "publishConfig": {
