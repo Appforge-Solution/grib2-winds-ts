@@ -1,0 +1,20 @@
+# @appforge-solution/grib2-winds-ts
+
+> ESM TypeScript toolkit for regular latitude/longitude GRIB2 fields, GFS inventory ranges and wind calculations. Zero runtime dependencies. Maintained by [AppForge Solution Kft.](https://appforge.hu).
+
+- [README](README.md) covers installation, limits, units, examples and supported templates.
+- [Agent skill](skills/grib2-winds-ts/SKILL.md) describes the extraction workflow.
+- [Security](SECURITY.md) covers input budgets and private reporting.
+
+Install with `npm install @appforge-solution/grib2-winds-ts`. Install the skill with `npx skills add Appforge-Solution/grib2-winds-ts`.
+
+## Workflow
+
+1. Parse `parseGfsIdx(text, fileSize?)`, then `selectWindsAloftRanges(rows, { variables: ['UGRD','VGRD'], levels: [500] })`. Ends are inclusive. Duplicate offsets can represent a shared message.
+2. Await `fetchGrib2Ranges(url, ranges, { signal })` (HTTPS-only and `redirect: 'error'` by default). Iterate over each chunk with `iterateGrib2(chunk, { unsupported: 'skip' })` for full GFS files or `decodeGrib2Messages(bytes)` for small inputs.
+3. Match center, run, forecast time and unit, and both surfaces. Sample `sampleGrid(field.grid, lat, lon)` in degrees. Missing or outside coverage yields NaN. Never replace missing winds with zero.
+4. Use `flightLevelToPressure(fl)` in hPa. Apply `interpolateLogPressure(a, b, pressureHpa)` to each scalar independently. Each endpoint has `pressureHpa` and `value`.
+5. Call `uvToWind(uMs, vMs)` then `solveWindTriangle({ trueCourseDeg, trueAirspeedKt, windFromDeg, windSpeedKt })`. Bearings are true. Catch `Grib2Error` including `UNFLYABLE`.
+6. `estimateContrailRisk(pressureHpa, temperatureC, relativeHumidityPct, { humidityReference })` defaults to liquid-water RH; pass `{ humidityReference: 'gfs' }` when feeding NOAA GFS upper-air RH directly (NCEP uses mixed-phase water/ice saturation pressure). The screening estimate has no operational certification.
+
+The `grib2-winds-ts` CLI supports `inspect`, `sample`, `idx` and `triangle`. Only the CLI needs Node file APIs.
